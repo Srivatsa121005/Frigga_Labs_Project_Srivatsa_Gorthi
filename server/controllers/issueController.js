@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import Issue from "../models/Issue.js";
+import Comment from "../models/Comment.js";
 import User from "../models/User.js";
 
 const fields = ["title", "description", "category", "priority", "status"];
@@ -69,7 +70,8 @@ export const deleteIssue = async (req, res) => {
   if (!validObjectId(req.params.id)) return res.status(400).json({ success: false, message: "Invalid issue id" });
   const issue = await Issue.findByIdAndDelete(req.params.id);
   if (!issue) return res.status(404).json({ success: false, message: "Issue not found" });
-  res.status(200).json({ success: true, message: "Issue deleted" });
+  const deletedComments = await Comment.deleteMany({ issue: issue._id });
+  res.status(200).json({ success: true, message: "Issue deleted", deletedComments: deletedComments.deletedCount });
 };
 
 export const assignIssue = async (req, res) => {
