@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+server/.env
+/node_modules/
+server/node_modules/
+npm-debug.log*
